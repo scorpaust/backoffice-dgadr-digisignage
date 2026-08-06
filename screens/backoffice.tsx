@@ -32,8 +32,9 @@ import { useNews } from "../hooks/useNews";
 import { AuthContext } from "../context/AuthContext";
 import niceAlert from "../components/ui/Alert";
 import ImageManager from "../components/ImageManager";
+import EventsManager from "../components/EventsManager";
 
-type SectionKey = "employees" | "news" | "images";
+type SectionKey = "employees" | "news" | "events" | "images";
 type FeedbackTone = "success" | "error";
 
 interface FeedbackState {
@@ -60,6 +61,12 @@ const sections: SectionDescriptor[] = [
     label: "Notícias de Rodapé",
     icon: "newspaper-outline",
     description: "Atualizar mensagens curtas para o rodapé do ecrã público.",
+  },
+  {
+    key: "events",
+    label: "Eventos",
+    icon: "calendar-outline",
+    description: "Criar, editar e remover eventos divulgados na Intranet e no Totem.",
   },
   {
     key: "images",
@@ -299,6 +306,8 @@ const BackOfficeScreen: React.FC = () => {
                 />
               ) : activeSection === "news" ? (
                 <NewsSection compact={compact} onFeedback={handleFeedback} />
+              ) : activeSection === "events" ? (
+                <EventsManager compact={compact} onFeedback={handleFeedback} />
               ) : (
                 <ImageManager compact={compact} onFeedback={handleFeedback} />
               )}
@@ -334,6 +343,8 @@ const BackOfficeScreen: React.FC = () => {
                 />
               ) : activeSection === "news" ? (
                 <NewsSection compact={compact} onFeedback={handleFeedback} />
+              ) : activeSection === "events" ? (
+                <EventsManager compact={compact} onFeedback={handleFeedback} />
               ) : (
                 <ImageManager compact={compact} onFeedback={handleFeedback} />
               )}

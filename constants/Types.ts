@@ -39,3 +39,18 @@ export interface NewsletterIssue extends EntityBase {
   url: string;
   coverImagePath: string;
 }
+
+export interface EventItem extends EntityBase {
+  title: string;
+  startDate: string;
+  endDate?: string;
+  startTime?: string;
+  endTime?: string;
+  location?: string;
+  summary: string;
+  imagePath?: string;
+  eventUrl?: string;
+  contactName?: string;
+  contactEmail?: string;
+  contactPhone?: string;
+}
