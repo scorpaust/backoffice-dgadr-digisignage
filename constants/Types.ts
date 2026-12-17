@@ -54,3 +54,19 @@ export interface EventItem extends EntityBase {
   contactEmail?: string;
   contactPhone?: string;
 }
+
+// Vídeo do wait screen do totem. Não estende EntityBase porque o totem espera
+// createdAt/updatedAt em milissegundos.
+export interface WaitScreenVideo {
+  id: string;
+  title: string;
+  storagePath: string;
+  startDate: string; // AAAA-MM-DD, hora de Lisboa
+  endDate: string; // AAAA-MM-DD, último dia incluído
+  order: number;
+  active: boolean;
+  sizeBytes: number;
+  durationMs: number;
+  createdAt: number;
+  updatedAt: number;
+}

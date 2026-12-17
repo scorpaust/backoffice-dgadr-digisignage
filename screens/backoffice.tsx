@@ -33,8 +33,9 @@ import { AuthContext } from "../context/AuthContext";
 import niceAlert from "../components/ui/Alert";
 import ImageManager from "../components/ImageManager";
 import EventsManager from "../components/EventsManager";
+import WaitScreenVideoManager from "../components/WaitScreenVideoManager";
 
-type SectionKey = "employees" | "news" | "events" | "images";
+type SectionKey = "employees" | "news" | "events" | "images" | "videos";
 type FeedbackTone = "success" | "error";
 
 interface FeedbackState {
@@ -73,6 +74,12 @@ const sections: SectionDescriptor[] = [
     label: "Gestão de Imagens",
     icon: "images-outline",
     description: "Gerir imagens da galeria, destaques, newsletters e eventos.",
+  },
+  {
+    key: "videos",
+    label: "Vídeos do Totem",
+    icon: "videocam-outline",
+    description: "Escolher os vídeos do wait screen, as datas e a ordem.",
   },
 ];
 
@@ -308,6 +315,11 @@ const BackOfficeScreen: React.FC = () => {
                 <NewsSection compact={compact} onFeedback={handleFeedback} />
               ) : activeSection === "events" ? (
                 <EventsManager compact={compact} onFeedback={handleFeedback} />
+              ) : activeSection === "videos" ? (
+                <WaitScreenVideoManager
+                  compact={compact}
+                  onFeedback={handleFeedback}
+                />
               ) : (
                 <ImageManager compact={compact} onFeedback={handleFeedback} />
               )}
@@ -345,6 +357,11 @@ const BackOfficeScreen: React.FC = () => {
                 <NewsSection compact={compact} onFeedback={handleFeedback} />
               ) : activeSection === "events" ? (
                 <EventsManager compact={compact} onFeedback={handleFeedback} />
+              ) : activeSection === "videos" ? (
+                <WaitScreenVideoManager
+                  compact={compact}
+                  onFeedback={handleFeedback}
+                />
               ) : (
                 <ImageManager compact={compact} onFeedback={handleFeedback} />
               )}

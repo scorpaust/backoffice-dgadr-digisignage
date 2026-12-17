@@ -15,5 +15,12 @@ module.exports = function (api) {
       ],
       "react-native-reanimated/plugin",
     ],
+    overrides: [
+      {
+        // O mp4box usa blocos "static {}", que o preset do Expo não converte.
+        test: /node_modules[\\/]mp4box[\\/]/,
+        plugins: ["@babel/plugin-transform-class-static-block"],
+      },
+    ],
   };
 };

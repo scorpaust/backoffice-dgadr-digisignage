@@ -63,6 +63,26 @@ npx expo start --web
 - Upload de imagem de capa por número, guardada em `newsletters/{nome}/`
 - Ordenação por data de publicação (mais recente primeiro)
 
+### Vídeos do Totem
+- Adicionar, editar, substituir, ativar/desativar, pré-visualizar e apagar os vídeos do wait screen
+- Cada vídeo tem data de início e de fim, com o último dia incluído, na hora de Lisboa. Para um só dia, usa-se a mesma data
+- Os botões para cima e para baixo definem a ordem de passagem dos vídeos que coincidem na mesma data
+- O ficheiro é verificado no browser antes do upload. O que excede os limites é recusado; o que está só fora do recomendado gera um aviso
+
+| | Recomendado | Limite |
+|---|---|---|
+| Ficheiro | `.mp4` com "Fast Start" | `.mp4` não fragmentado |
+| Codec de vídeo | H.264 High, 8 bits, 4:2:0 | H.264, 8 bits, 4:2:0 (recusa HEVC, AV1 e ProRes) |
+| Resolução | 1080×1920 | 1080×1920, sem rotação aplicada |
+| Fotogramas | 30 fps | 24 a 30 fps |
+| Bitrate | 6 a 8 Mbps | 12 Mbps |
+| Duração | 8 a 30 s | 60 s |
+| Tamanho | até 30 MB | 100 MB |
+| Áudio | AAC ou nenhum | sem limite (o totem reproduz sem som) |
+| Cor | SDR (BT.709) | recusa HDR |
+
+Ao exportar o vídeo, ativar "Fast Start" (ou "Otimizar para web"): não é obrigatório, mas ajuda na leitura pela internet.
+
 ---
 
 ## Estrutura do projeto
@@ -83,6 +103,7 @@ components/
 ├── ImageCard.tsx        — card de imagem com overlay de capa antiga
 ├── ImageUploadZone.tsx  — zona de drag-and-drop
 ├── NewsletterManager.tsx
+├── WaitScreenVideoManager.tsx — vídeos do wait screen do totem
 ├── EmployeeEditSimple.tsx
 └── ScreenScrollContainer.tsx
 
@@ -90,7 +111,12 @@ hooks/
 ├── useEmployees.ts
 ├── useNews.ts
 ├── useImages.ts
-└── useNewsletters.ts
+├── useNewsletters.ts
+└── useWaitScreenVideos.ts
+
+utils/
+├── mp4.ts               — leitura das características de um MP4
+└── waitScreenVideo.ts   — regras de formato, datas e ordem dos vídeos
 
 context/
 └── AuthContext.tsx      — estado global de autenticação
@@ -107,18 +133,42 @@ constants/
 | Serviço | Utilização |
 |---|---|
 | Authentication | Login email/palavra-passe |
-| Realtime Database | Funcionários, notícias, newsletters |
-| Cloud Storage | Imagens da galeria, destaques, capas de newsletters |
+| Realtime Database | Funcionários, notícias, newsletters, vídeos do totem |
+| Cloud Storage | Imagens da galeria, destaques, capas de newsletters, vídeos do totem |
 
 **Paths da base de dados:**
 - `/employees` — registos de funcionários
 - `/news` — notícias de rodapé
 - `/newsletters/{id}/issues/{id}` — newsletters e números
+- `/wait_screen/{id}` — vídeos do wait screen
 
 **Paths do storage:**
 - `/photos/` — galeria geral
 - `/destaques_biblio/` — capas da biblioteca
 - `/newsletters/{nome}/` — capas de newsletters
+- `/wait_screen/` — vídeos do wait screen
+
+### Contrato com o totem: `/wait_screen/{id}`
+
+```json
+{
+  "title": "Feliz Natal 2026",
+  "storagePath": "wait_screen/<id do ficheiro>.mp4",
+  "startDate": "2026-12-15",
+  "endDate": "2026-12-26",
+  "order": 1,
+  "active": true,
+  "sizeBytes": 6742068,
+  "durationMs": 8384,
+  "createdAt": 1797465600000,
+  "updatedAt": 1797465600000
+}
+```
+
+- **Que vídeos passam num dia:** os que têm `active` verdadeiro e `startDate` ≤ dia ≤ `endDate`, com o dia em AAAA-MM-DD na hora de Lisboa.
+- **Por que ordem:** `order`, depois `createdAt`, depois o identificador. `order` é global e pode ter falhas na numeração.
+- **Quando descarregar de novo:** quando `storagePath` muda. Substituir um vídeo gera sempre um caminho novo e apaga o ficheiro antigo.
+- `createdAt` e `updatedAt` estão em milissegundos desde 1970.
 
 ---
 

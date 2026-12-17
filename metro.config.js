@@ -29,4 +29,15 @@ config.transformer.minifierConfig = {
 // Ensure proper module resolution
 config.resolver.platforms = ["ios", "android", "native", "web"];
 
+// O "main" do mp4box 2.6.0 aponta para um ficheiro que não vem no pacote, e este
+// Metro não lê "exports". O require.resolve do Node lê, e devolve o ficheiro certo.
+const defaultResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName === "mp4box") {
+    return { type: "sourceFile", filePath: require.resolve("mp4box") };
+  }
+  const resolve = defaultResolveRequest ?? context.resolveRequest;
+  return resolve(context, moduleName, platform);
+};
+
 module.exports = config;
