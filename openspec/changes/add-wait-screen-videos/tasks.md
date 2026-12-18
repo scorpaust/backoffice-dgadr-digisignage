@@ -31,4 +31,4 @@
 ## 5. Verificação integrada
 
 - [x] 5.1 Executar `npx jest --ci`, `npx tsc --noEmit --ignoreDeprecations 5.0` e `npx expo export --platform web`; verificar que não há falhas além das de partida descritas em design.md
-- [ ] 5.2 Com autorização para escrever no Firebase usado pelo totem, e com datas passadas ou vídeos inativos para nada ser exibido, percorrer no browser: adicionar, recusar um HEVC gravado num telemóvel Android, editar, substituir, reordenar em duas sessões, pré-visualizar e apagar; verificar na consola os registos e ficheiros e que nada de teste fica para trás
+- [x] 5.2 Com autorização para escrever no Firebase usado pelo totem, e com datas passadas ou vídeos inativos para nada ser exibido, percorrer no browser: adicionar, recusar um HEVC gravado num telemóvel Android, editar, substituir, reordenar em duas sessões, pré-visualizar e apagar; verificar na consola os registos e ficheiros e que nada de teste fica para trás
